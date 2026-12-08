@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import supabase from '#lib/supabase.ts';
 
-	// Nombre de la tabla creada en Supabase (cámbialo si tu tabla se llama distinto)
 	const TABLE = 'Post';
 
 	type Post = {
@@ -58,7 +57,6 @@
 			}
 			successMessage = 'Datos guardados correctamente.';
 		} else {
-			// .select() devuelve las filas afectadas: si viene vacío, Supabase no permitió el cambio
 			const { data, error } = await supabase
 				.from(TABLE)
 				.update(values)
